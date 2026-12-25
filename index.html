@@ -22,7 +22,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 #card{position:fixed;left:0;top:0;width:380px;height:601px;z-index:-1;transform-style:preserve-3d;pointer-events:none;will-change:transform}
 #card>*{position:absolute;inset:0;width:100%;height:100%;border-radius:25px;backface-visibility:hidden}
 #card .edge{background:#a9a48f;backface-visibility:visible}
-#front{transform:translateZ(4px)}#back{transform:rotateY(180deg) translateZ(4px);overflow:hidden}#back .face{width:100%;height:100%}
+#front{transform:translateZ(4px)}#back{transform:rotateY(180deg) translateZ(4px);overflow:hidden}#back>*{display:block;width:100%;height:100%}
 #card .shade{background:#000;opacity:0}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -129,7 +129,7 @@ const ART=[
  P('M155 150V300M118 304H192M84 172H226')+P('M84 172L58 236M84 172L110 236M226 172L200 252M226 172L252 252')+P('M52 236H116A32 28 0 0 1 52 236Z',1)+P('M194 252H258A32 28 0 0 1 194 252Z',1)+O(155,150,10),
  `<g stroke-width="13">${P('M96 300V232L150 172L206 206')}</g>`+P('M66 304H126')+P('M206 206L232 196L244 218M206 206L212 234L236 236')+O(96,232,14)+O(150,172,14)+O(206,206,11),
  O(143,212,62)+[0,1,2,3].map(i=>[0,1,2,3].map(j=>O(113+i*20,182+j*20,i==2&&j==1?9:3.5,'#0a0f13')).join('')).join('')+`<path d="M188 257L226 296" stroke-width="14"/>`];
-const face=(k,name)=>`<svg class="face" viewBox="0 0 310 490" aria-hidden="true"><rect width="310" height="490" rx="20" fill="#b9b49f"/><path d="M14 30V460M296 30V460M30 14H280M30 476H280" stroke="#4a3029" stroke-width="2.5"/>${[[10,10],[290,10],[10,470],[290,470]].map(([x,y])=>`<rect x="${x}" y="${y}" width="10" height="10" fill="#4a3029"/>`).join('')}<svg x="22" y="22" width="266" height="446" viewBox="22 22 266 446"><rect x="22" y="22" width="266" height="446" fill="#34536a"/>${Array.from({length:12},(_,i)=>`<path d="M155 225L128 -160H182Z" fill="#9db0b8" opacity=".62" transform="rotate(${i*30+8} 155 225)"/>`).join('')}<path d="M22 22H288V468H22Z M155 44C250 44 268 120 268 245S250 446 155 446S42 370 42 245S60 44 155 44Z" fill="#0a0d10" fill-rule="evenodd"/></svg><g stroke="#0a0f13" stroke-width="5">${k<0?`<path d="M155 120V330M50 225H260M81 151L229 299M229 151L81 299" stroke-width="3"/>`+O(155,225,52)+O(155,225,24,'#0a0f13'):ART[k]}</g><text x="155" y="${k<0?385:392}" text-anchor="middle" fill="#f6f1e6" stroke="#0a0f13" stroke-width="5" paint-order="stroke" font-family="Marcellus,Georgia,serif" font-size="${k<0?25:32}">${name}</text></svg>`;
+const face=(k,name)=>`<svg class="face" viewBox="0 0 310 490" aria-hidden="true"><rect width="310" height="490" rx="20" fill="#b9b49f"/><path d="M14 30V460M296 30V460M30 14H280M30 476H280" stroke="#4a3029" stroke-width="2.5"/>${[[10,10],[290,10],[10,470],[290,470]].map(([x,y])=>`<rect x="${x}" y="${y}" width="10" height="10" fill="#4a3029"/>`).join('')}<svg x="22" y="22" width="266" height="446" viewBox="22 22 266 446"><rect x="22" y="22" width="266" height="446" fill="#34536a"/>${Array.from({length:12},(_,i)=>`<path d="M155 225L128 -160H182Z" fill="#9db0b8" opacity=".62" transform="rotate(${i*30+8} 155 225)"/>`).join('')}<path d="M22 22H288V468H22Z M155 44C250 44 268 120 268 245S250 446 155 446S42 370 42 245S60 44 155 44Z" fill="#0a0d10" fill-rule="evenodd"/></svg><g stroke="#0a0f13" stroke-width="5">${ART[k]}</g><text x="155" y="392" text-anchor="middle" fill="#f6f1e6" stroke="#0a0f13" stroke-width="5" paint-order="stroke" font-family="Marcellus,Georgia,serif" font-size="32">${name}</text></svg>`;
 const FIELDS=[
  ['Sight','Computer vision','Images, video and generative models'],
  ['Thought','Language and reasoning','Transformers, attention and long context'],
@@ -187,7 +187,7 @@ function route(){
 let wake=()=>{};
 const card=$('card'),fc=$('front').getContext('2d'),img=new Image();
 img.onload=()=>fc.drawImage(img,0,0,620,980);img.src=CARD;
-let shown=null;const showBack=k=>{if(shown!==k){shown=k;$('back').innerHTML=face(k,k<0?'The Eye of Horus':FIELDS[k][0])}};showBack(-1);
+let shown=null;const showBack=k=>{if(shown!==k){shown=k;$('back').innerHTML=k<0?`<img src="${CARD}" alt="">`:face(k,FIELDS[k][0])}};showBack(-1);
 let ang=-24,vel=.38,tilt=0,drag=null,px=0,py=0;
 for(const b of[$('boxA'),$('boxB')]){
  b.onpointerdown=e=>{drag=e.clientX;b.setPointerCapture(e.pointerId)};
